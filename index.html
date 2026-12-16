@@ -14,14 +14,14 @@
       --bg-b: #e5be49;
       --bg-c: #2d6bc2;
       --page-bg: #0c1a30;
-      --card-bg: rgba(18, 37, 68, 0.9);
-      --soft-box: rgba(255, 255, 255, 0.06);
+      --card-bg: rgba(18, 37, 68, 0.92);
+      --soft-box: rgba(255, 255, 255, 0.065);
       --accent: #ff9e75;
       --accent-2: #ebd082;
       --deep: #fff6ee;
       --ink: #f7efe8;
       --ink-soft: #c7d5ea;
-      --border: rgba(235, 208, 130, 0.34);
+      --border: rgba(235, 208, 130, 0.35);
       --shadow: 0 24px 62px rgba(3, 9, 20, 0.56);
       --font-main: "Canva Student Sans", "Canva Sans", "Nunito", "Figtree", sans-serif;
     }
@@ -31,7 +31,7 @@
       --bg-b: #f5d36c;
       --bg-c: #1e4b8a;
       --page-bg: #fff6f0;
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --soft-box: rgba(255, 170, 128, 0.14);
       --accent: #e67343;
       --accent-2: #d4af37;
@@ -47,8 +47,8 @@
       --bg-b: #f5d36c;
       --bg-c: #ff9f78;
       --page-bg: #102546;
-      --card-bg: rgba(22, 48, 88, 0.92);
-      --soft-box: rgba(255, 255, 255, 0.07);
+      --card-bg: rgba(22, 48, 88, 0.93);
+      --soft-box: rgba(255, 255, 255, 0.075);
       --accent: #ffab84;
       --accent-2: #f5d36c;
       --deep: #ffffff;
@@ -120,13 +120,13 @@
 
     @keyframes riseDrift {
       0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.72; }
-      50% { transform: translateY(-50vh) translateX(14px) rotate(12deg) scale(1.05); }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(-108vh) translateX(-14px) rotate(-10deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.7; }
+      50% { transform: translateY(-50vh) translateX(12px) rotate(10deg) scale(1.04); }
+      85% { opacity: 0.62; }
+      100% { transform: translateY(-108vh) translateX(-12px) rotate(-10deg) scale(0.9); opacity: 0; }
     }
 
-    /* INTRO PLAYGROUND OVERLAY */
+    /* INTRO PLAYGROUND SCREEN */
     .intro-screen {
       position: fixed;
       inset: 0;
@@ -134,12 +134,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 156, 115, 0.25), transparent 45%),
         radial-gradient(circle at 82% 78%, rgba(229, 190, 73, 0.2), transparent 45%),
         linear-gradient(155deg, #091426 0%, #102545 55%, #193b6e 100%);
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
     .intro-screen.done {
@@ -150,12 +150,12 @@
 
     .intro-card {
       width: 100%;
-      max-width: 560px;
-      background: rgba(16, 35, 65, 0.92);
+      max-width: 540px;
+      background: rgba(16, 35, 65, 0.94);
       backdrop-filter: blur(16px);
       border: 2px solid rgba(235, 208, 130, 0.55);
-      border-radius: 30px;
-      padding: clamp(24px, 5vw, 38px);
+      border-radius: 28px;
+      padding: clamp(22px, 5vw, 34px);
       text-align: center;
       color: #fff6ee;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
@@ -170,51 +170,51 @@
       color: var(--accent-2);
       font-size: 0.78rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .intro-card h1 {
-      font-size: clamp(1.7rem, 4.5vw, 2.35rem);
+      font-size: clamp(1.65rem, 4.5vw, 2.25rem);
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 800;
     }
 
     .intro-card p {
       color: #c7d5ea;
-      font-size: 0.98rem;
-      margin-bottom: 18px;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
     }
 
+    /* Non-overlapping playground: heart moves only inside a clean box with generous thumb padding */
     .playground-arena {
       position: relative;
-      height: 170px;
-      border-radius: 22px;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 158, 117, 0.16), rgba(9, 20, 38, 0.75));
+      height: 152px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 158, 117, 0.16), rgba(9, 20, 38, 0.78));
       border: 1.5px dashed rgba(235, 208, 130, 0.45);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .play-heart-btn {
-      width: 82px;
-      height: 82px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       border: 2px solid var(--accent-2);
       background: radial-gradient(circle at 30% 30%, #ffd8c4, #e67343);
-      font-size: 2.1rem;
+      font-size: 1.85rem;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(230, 115, 67, 0.42);
-      transition: transform 0.2s ease;
-      position: relative;
-      z-index: 2;
+      box-shadow: 0 10px 24px rgba(230, 115, 67, 0.4);
+      transition: left 0.28s ease, top 0.28s ease, transform 0.16s ease;
     }
 
     .play-heart-btn:active {
-      transform: scale(0.9);
+      transform: translate(-50%, -50%) scale(0.9);
     }
 
     .meter-track {
@@ -238,31 +238,31 @@
       font-weight: 700;
       color: var(--accent-2);
       min-height: 24px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .intro-cta-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
-    /* Top Bar */
+    /* Top Bar — spaced cleanly so touch targets never crowd on phone */
     .top-bar {
       position: relative;
       z-index: 20;
       max-width: 760px;
       margin: 14px auto 0;
-      padding: 10px 14px;
-      border-radius: 999px;
+      padding: 12px 16px;
+      border-radius: 24px;
       background: var(--card-bg);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
       flex-wrap: wrap;
       backdrop-filter: blur(14px);
     }
@@ -272,9 +272,9 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--deep);
-      padding-left: 6px;
+      min-height: 36px;
     }
 
     .dots { display: inline-flex; gap: 4px; }
@@ -283,18 +283,19 @@
     .controls-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .theme-btn {
+      min-height: 36px;
       border: 1.5px solid var(--border);
       background: var(--soft-box);
       color: var(--deep);
       font-family: var(--font-main);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: transform 0.18s ease, background 0.25s ease;
@@ -307,18 +308,17 @@
       border-color: var(--accent);
     }
     body.theme-peach .theme-btn.active,
-    body.theme-gold .theme-btn.active {
-      color: #fff;
-    }
+    body.theme-gold .theme-btn.active { color: #fff; }
 
     .audio-pill {
+      min-height: 36px;
       border: 1.5px solid var(--accent-2);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0e1c33;
       font-family: var(--font-main);
       font-size: 0.8rem;
       font-weight: 800;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -335,7 +335,7 @@
       position: relative;
       z-index: 10;
       max-width: 740px;
-      margin: 18px auto 40px;
+      margin: 18px auto 44px;
       padding: 0 16px;
     }
 
@@ -385,14 +385,14 @@
     .page-sub {
       font-size: 1.01rem;
       color: var(--ink-soft);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-box { text-align: center; }
 
     .avatar-ring {
-      width: 128px;
-      height: 128px;
+      width: 124px;
+      height: 124px;
       margin: 0 auto 16px;
       border-radius: 50%;
       padding: 4px;
@@ -415,13 +415,13 @@
     .clock-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
       max-width: 460px;
       margin: 16px auto 14px;
     }
 
     .clock-tile {
-      padding: 10px 6px;
+      padding: 11px 8px;
       border-radius: 16px;
       background: var(--soft-box);
       border: 1px solid var(--border);
@@ -443,7 +443,7 @@
     .feb12-chip {
       display: inline-block;
       margin-bottom: 18px;
-      padding: 7px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--soft-box);
       border: 1.5px solid var(--accent-2);
@@ -457,7 +457,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .letter-panel p {
@@ -466,6 +466,22 @@
     }
 
     .letter-panel p:last-child { margin-bottom: 0; }
+
+    /* Yana Poem Stanza Box */
+    .poem-box {
+      background: linear-gradient(145deg, rgba(255, 158, 117, 0.12), rgba(235, 208, 130, 0.1));
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .poem-line {
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 8px;
+    }
 
     .photo-stage {
       border-radius: 20px;
@@ -491,20 +507,20 @@
     .num-row {
       display: flex;
       justify-content: center;
-      gap: 7px;
-      margin: 12px 0 6px;
+      gap: 8px;
+      margin: 14px 0 12px;
       flex-wrap: wrap;
     }
 
     .num-btn {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
       background: var(--soft-box);
       color: var(--deep);
       font-family: var(--font-main);
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -517,11 +533,20 @@
     body.theme-peach .num-btn.active,
     body.theme-gold .num-btn.active { color: #fff; }
 
+    .photo-step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .input-box,
@@ -536,29 +561,26 @@
       font-size: 0.95rem;
     }
 
-    .input-box option {
-      background: #122544;
-      color: #fff;
-    }
-
     .area-box {
-      min-height: 110px;
+      min-height: 112px;
       resize: vertical;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
+    /* Generous vertical & horizontal spacing so phone taps never overlap */
     .nav-footer {
-      margin-top: 22px;
-      padding-top: 16px;
+      margin-top: 26px;
+      padding-top: 18px;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .btn-go {
+      min-height: 44px;
       border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0e1c33;
@@ -577,13 +599,14 @@
     .btn-go:hover { transform: translateY(-2px); }
 
     .btn-back {
+      min-height: 42px;
       border: 1.5px solid var(--border);
       background: var(--soft-box);
       color: var(--ink-soft);
       font-family: var(--font-main);
       font-weight: 700;
       font-size: 0.88rem;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -621,15 +644,15 @@
     }
     .lb-x {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       background: #fff;
       color: #102647;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -649,12 +672,12 @@
     <source src="assets/audio/perfect-design.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- INTERACTIVE INTRO PLAYGROUND BEFORE MAIN PAGES -->
+  <!-- INTERACTIVE INTRO PLAYGROUND SCREEN -->
   <div class="intro-screen" id="introScreen">
     <div class="intro-card">
       <div class="intro-badge">🌙✨ Little Warm-Up Just For You, Babe</div>
       <h1>Catch the Heart, Mi Reina 💕</h1>
-      <p>Play around for a few seconds first—tap the glowing heart and pick a little mood vibe before stepping inside!</p>
+      <p>Play around for a few seconds first, tap the glowing heart to fill our love meter, and step inside!</p>
 
       <div class="playground-arena" id="playArena">
         <button class="play-heart-btn" id="playHeartBtn" type="button" aria-label="Tap heart">🍑</button>
@@ -716,9 +739,9 @@
           <div class="clock-tile"><div class="clock-val" id="cSecs">00</div><div class="clock-lbl">Seconds</div></div>
         </div>
 
-        <div class="feb12-chip" id="feb12Chip">💍 Counting down to February 12th · Mrs. Andanje</div>
+        <div class="feb12-chip" id="feb12Chip">💍 Counting down to February 12, 2028 · Mrs. Andanje</div>
 
-        <div>
+        <div style="margin-top:6px;">
           <button class="btn-go" type="button" onclick="goPage(2)">Open Page 2: My Note to You →</button>
         </div>
       </div>
@@ -739,54 +762,29 @@
           From our first talks after Alumni Sunday at KU on 9th February, to finding every excuse to see you in Mombasa in July, to waiting and praying until you sent me that email on 23rd December at 2:33 PM, loving you has been the sweetest thing in my life 🫶✨
         </p>
         <p>
-          Even when we act casual outside across two plots or fool neighbors like Jenta at Ndumbuini stage, once the door closes you become my best friend, my closest person, and my favorite place to rest after a long day 🍑💙
+          When the door closes behind us, you are my best friend, my closest person, and the softest place I land after a long day 🍑💙
         </p>
         <p>
-          I love your shy glances, your warmth on cold nights, how helpful and supportive you are, and how fast we make things right when we disagree. Counting down toward February 12th and waking up beside my future Mrs. Andanje makes me smile every single day 💍💛
+          I love your shy glances, your warmth on cold nights, how helpful and supportive you are, and how fast we make things right when we disagree. Counting down toward February 12, 2028 and waking up beside my future Mrs. Andanje makes me smile every single day 💍💛
         </p>
       </div>
 
       <div class="nav-footer">
         <button class="btn-back" type="button" onclick="goPage(1)">← Previous</button>
         <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Page 2 of 5</span>
-        <button class="btn-go" type="button" onclick="goPage(3)">Our Photos →</button>
+        <button class="btn-go" type="button" onclick="goPage(3)">Our Letters &amp; Yana →</button>
       </div>
     </section>
 
-    <!-- PAGE 3: INTERACTIVE PHOTO PAGES (ALL 10 PHOTOS) -->
+    <!-- PAGE 3: OUR SWEET EMAIL MOMENTS + YANA POEM -->
     <section class="page-card" data-page="3">
-      <div class="pill-tag">📸 Page 3 · Little Snapshots of Us</div>
-      <h2 class="page-title" id="picTitle">That Smile That Melts Me 💕</h2>
-      <p class="page-sub" id="picDate" style="margin-bottom:10px; font-weight:800; color:var(--accent);"></p>
+      <div class="pill-tag">✨ Page 3 · Words We Kept &amp; Yana</div>
+      <h2 class="page-title">The Day You Said Yes &amp; Yana 💕</h2>
 
-      <div class="photo-stage" id="picStageBox" title="Tap to zoom">
-        <img id="picImg" src="assets/photos/01-sketch-nov23.jpg" alt="Memory" />
-      </div>
-
-      <p class="page-sub" id="picDesc" style="margin-bottom:8px;"></p>
-
-      <div class="num-row" id="picNumRow"></div>
-
-      <div style="display:flex; justify-content:space-between; margin-top:10px;">
-        <button class="btn-back" type="button" onclick="stepPic(-1)">‹ Earlier Photo</button>
-        <button class="btn-back" type="button" onclick="stepPic(1)">Next Photo ›</button>
-      </div>
-
-      <div class="nav-footer">
-        <button class="btn-back" type="button" onclick="goPage(2)">← Previous</button>
-        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Page 3 of 5</span>
-        <button class="btn-go" type="button" onclick="goPage(4)">Our Letters →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 4: OUR SWEET EMAIL MOMENTS -->
-    <section class="page-card" data-page="4">
-      <div class="pill-tag">✨ Page 4 · Words We Kept</div>
-      <h2 class="page-title">The Day You Said Yes &amp; Beyond 💕</h2>
-
-      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+      <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
         <button class="theme-btn active" id="tabDecBtn" type="button" onclick="showLetter('dec')">Dec 23, 2025 · Yes</button>
         <button class="theme-btn" id="tabJunBtn" type="button" onclick="showLetter('jun')">June 2026 · My Love</button>
+        <button class="theme-btn" id="tabYanaBtn" type="button" onclick="showLetter('yana')">Yana Poem · Nov 23</button>
       </div>
 
       <div id="boxDec" class="letter-panel">
@@ -811,33 +809,89 @@
         </p>
       </div>
 
+      <div id="boxYana" class="poem-box" style="display:none;">
+        <p style="font-size:0.8rem; font-weight:800; color:var(--accent-2); margin-bottom:8px;">
+          Written for Yana · November 23, 2025 (andanjejamiepoet.wordpress.com/2025/11/23/yana)
+        </p>
+        <p class="poem-line">Soft in the quiet, steady in my chest, 🌸</p>
+        <p class="poem-line">Even in the waiting, you were what I loved best 💛</p>
+        <p class="poem-line">Every prayer I whispered found its way to you, 🙏</p>
+        <p class="poem-line">Mi Reina, my Vumi, my forever view 💕💍</p>
+        <div style="margin-top:12px;">
+          <a class="btn-back" href="https://andanjejamiepoet.wordpress.com/2025/11/23/yana/" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; color:var(--deep);">
+            Read Yana on WordPress ↗
+          </a>
+        </div>
+      </div>
+
       <div class="nav-footer">
-        <button class="btn-back" type="button" onclick="goPage(3)">← Previous</button>
-        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Page 4 of 5</span>
-        <button class="btn-go" type="button" onclick="goPage(5)">Leave Me a Message →</button>
+        <button class="btn-back" type="button" onclick="goPage(2)">← Previous</button>
+        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Page 3 of 5</span>
+        <button class="btn-go" type="button" onclick="goPage(4)">Our Anniversary Message →</button>
       </div>
     </section>
 
-    <!-- PAGE 5: LEAVE A MESSAGE VIA EMAIL -->
-    <section class="page-card" data-page="5">
-      <div class="pill-tag">💌 Page 5 · Write Back to Me</div>
-      <h2 class="page-title">Leave a Message for Me 💕</h2>
-      <p class="page-sub">
-        Type whatever you want to tell me, Mi Reina, and tap send to open your email straight to me ✉️✨
-      </p>
+    <!-- PAGE 4: OUR ANNIVERSARY MESSAGE TO HER -->
+    <section class="page-card" data-page="4">
+      <div class="pill-tag">💖 Page 4 · Happy Anniversary, Mi Reina</div>
+      <h2 class="page-title">My Anniversary Message to You 💕</h2>
 
-      <form id="loveMailForm">
-        <div class="form-grid">
-          <input class="input-box" id="senderName" type="text" value="Celestine (Mi Reina)" required />
-          <input class="input-box" id="msgSubject" type="text" value="Happy Anniversary, My Love 💕" required />
-        </div>
-        <textarea class="area-box" id="msgBody" placeholder="Write your sweet note to me here, babe..." required></textarea>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button class="btn-go" type="submit">✉️ Send via Email</button>
-          <button class="btn-back" id="copyAddrBtn" type="button">Copy My Email</button>
-          <span id="sendStatus" style="font-size:0.86rem; font-weight:800; color:var(--accent);"></span>
-        </div>
-      </form>
+      <div class="letter-panel">
+        <p>
+          Happy Anniversary, my Reina, my Vumi, my pumpkin 💕 Out of everyone in this world, I celebrate our love the most because you have become my best friend, my closest person, and the peace I look forward to coming home to.
+        </p>
+        <p>
+          Thank you for trusting me with your heart, your care, and every real moment we have shared this past year. I love you even more today than when you first said yes on 23rd December at 2:33 PM, and I cannot wait to walk with you toward February 12, 2028 as my future Mrs. Andanje 💍💙💛
+        </p>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn-back" type="button" onclick="goPage(3)">← Previous</button>
+        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-soft);">Page 4 of 5</span>
+        <button class="btn-go" type="button" onclick="goPage(5)">Play Our Photos →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: AUTO-PLAYING PHOTOS + LEAVE A MESSAGE VIA EMAIL -->
+    <section class="page-card" data-page="5">
+      <div class="pill-tag">📸 Page 5 · Our Photos Playing &amp; Write Me</div>
+      <h2 class="page-title" id="picTitle">That Smile That Melts Me 💕</h2>
+      <p class="page-sub" id="picDate" style="margin-bottom:10px; font-weight:800; color:var(--accent);"></p>
+
+      <div class="photo-stage" id="picStageBox" title="Tap to zoom">
+        <img id="picImg" src="assets/photos/01-sketch-nov23.jpg" alt="Memory" />
+      </div>
+
+      <p class="page-sub" id="picDesc" style="margin-bottom:8px;"></p>
+
+      <div class="num-row" id="picNumRow"></div>
+
+      <div class="photo-step-row">
+        <button class="btn-back" type="button" onclick="stepPic(-1)">‹ Prev</button>
+        <button class="btn-back" id="autoPlayPhotosBtn" type="button" onclick="togglePhotoSlideshow()">⏸ Pause Slideshow</button>
+        <button class="btn-back" type="button" onclick="stepPic(1)">Next ›</button>
+      </div>
+
+      <!-- Leave a Message via Email -->
+      <div class="letter-panel" style="margin-top:22px;">
+        <h3 style="font-size:1.18rem; color:var(--deep); margin-bottom:6px;">💌 Leave a Message for Me via Email</h3>
+        <p style="font-size:0.93rem; color:var(--ink-soft); margin-bottom:12px;">
+          Write whatever you want to tell me, Mi Reina, and tap send to open your email straight to me ✉️✨
+        </p>
+
+        <form id="loveMailForm">
+          <div class="form-grid">
+            <input class="input-box" id="senderName" type="text" value="Celestine (Mi Reina)" required />
+            <input class="input-box" id="msgSubject" type="text" value="Happy Anniversary, My Love 💕" required />
+          </div>
+          <textarea class="area-box" id="msgBody" placeholder="Write your sweet note to me here, babe..." required></textarea>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-go" type="submit">✉️ Send via Email</button>
+            <button class="btn-back" id="copyAddrBtn" type="button">Copy My Email</button>
+            <span id="sendStatus" style="font-size:0.86rem; font-weight:800; color:var(--accent);"></span>
+          </div>
+        </form>
+      </div>
 
       <div class="nav-footer">
         <button class="btn-back" type="button" onclick="goPage(4)">← Previous</button>
@@ -882,7 +936,9 @@
     function applyTheme(cls, btn, manual = false) {
       document.body.classList.remove("theme-peach", "theme-blue", "theme-gold");
       if (cls) document.body.classList.add(cls);
-      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".theme-btn").forEach((b) => {
+        if (b.onclick && b.onclick.toString().includes("applyTheme")) b.classList.remove("active");
+      });
       if (btn) {
         btn.classList.add("active");
       } else {
@@ -892,16 +948,53 @@
     }
     window.applyTheme = applyTheme;
 
-    // 2. Small Page Switcher + Auto Night Glow on Page Change
+    // 2. Small Page Switcher + Auto Night Glow + Auto Photo Slideshow when entering Page 5
     const pageCards = document.querySelectorAll(".page-card");
+    let slideshowTimer = null;
+    let slideshowPlaying = true;
+
+    function startSlideshow() {
+      stopSlideshow();
+      if (!slideshowPlaying) return;
+      slideshowTimer = setInterval(() => {
+        const page5Active = document.querySelector('.page-card[data-page="5"]').classList.contains("active");
+        if (page5Active && !document.getElementById("lightbox").classList.contains("open")) {
+          renderPic(curPic + 1);
+        }
+      }, 3200);
+    }
+
+    function stopSlideshow() {
+      if (slideshowTimer) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      }
+    }
+
+    function togglePhotoSlideshow() {
+      slideshowPlaying = !slideshowPlaying;
+      document.getElementById("autoPlayPhotosBtn").textContent =
+        slideshowPlaying ? "⏸ Pause Slideshow" : "▶ Play Slideshow";
+      if (slideshowPlaying) startSlideshow();
+      else stopSlideshow();
+    }
+    window.togglePhotoSlideshow = togglePhotoSlideshow;
+
     function goPage(num) {
       pageCards.forEach((p) => p.classList.toggle("active", Number(p.dataset.page) === num));
       applyTheme("", document.getElementById("btnNight"), false);
+      if (num === 5) {
+        slideshowPlaying = true;
+        document.getElementById("autoPlayPhotosBtn").textContent = "⏸ Pause Slideshow";
+        startSlideshow();
+      } else {
+        stopSlideshow();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     window.goPage = goPage;
 
-    // 3. Interactive Intro Playground Before Main Pages
+    // 3. Interactive Intro Playground Before Main Pages (kept inside safe arena bounds)
     const introScreen = document.getElementById("introScreen");
     const playArena = document.getElementById("playArena");
     const playHeartBtn = document.getElementById("playHeartBtn");
@@ -910,12 +1003,15 @@
     const heartEmojis = ["🍑", "💛", "💙", "💕", "👑", "💍"];
     let catches = 0;
 
-    function moveHeartSlightly() {
-      const maxX = Math.max(20, playArena.clientWidth - 110);
-      const maxY = Math.max(16, playArena.clientHeight - 104);
-      const rx = 14 + Math.random() * (maxX - 14);
-      const ry = 10 + Math.random() * (maxY - 10);
-      playHeartBtn.style.position = "absolute";
+    function nudgeHeartInsideArena() {
+      const btnW = 68;
+      const btnH = 68;
+      const pad = 14;
+      const maxX = Math.max(pad, playArena.clientWidth - btnW - pad);
+      const maxY = Math.max(pad, playArena.clientHeight - btnH - pad);
+      const rx = pad + Math.random() * (maxX - pad);
+      const ry = pad + Math.random() * (maxY - pad);
+      playHeartBtn.style.transform = "none";
       playHeartBtn.style.left = `${rx}px`;
       playHeartBtn.style.top = `${ry}px`;
     }
@@ -925,7 +1021,7 @@
       const pct = Math.min(100, catches * 34);
       loveMeterBar.style.width = `${pct}%`;
       playHeartBtn.textContent = heartEmojis[catches % heartEmojis.length];
-      moveHeartSlightly();
+      nudgeHeartInsideArena();
       burst(24);
       if (catches < 3) {
         introStatus.textContent = `Ooh nice catch ${catches}/3! Tap the heart again, babe 💕`;
@@ -1011,10 +1107,7 @@
     const sinceMs = new Date("2025-12-23T14:33:00+03:00").getTime();
 
     function nextFeb12(nowMs) {
-      const y = new Date(nowMs).getFullYear();
-      let t = new Date(`${y}-02-12T09:00:00+03:00`).getTime();
-      if (t <= nowMs) t = new Date(`${y + 1}-02-12T09:00:00+03:00`).getTime();
-      return t;
+      return new Date("2028-02-12T09:00:00+03:00").getTime();
     }
 
     function tickClocks() {
@@ -1030,12 +1123,12 @@
       const wHrs = String(Math.floor((wDiff / 3600000) % 24)).padStart(2, "0");
       const wMins = String(Math.floor((wDiff / 60000) % 60)).padStart(2, "0");
       document.getElementById("feb12Chip").textContent =
-        `💍 ${wDays} days, ${wHrs}h ${wMins}m until February 12th · Mrs. Andanje`;
+        `💍 ${wDays} days, ${wHrs}h ${wMins}m until February 12, 2028 · Mrs. Andanje`;
     }
     tickClocks();
     setInterval(tickClocks, 1000);
 
-    // 7. All 10 Photos on Page 3
+    // 7. All 10 Photos on Page 5 (auto-playing)
     const MEMORIES = [
       { key: "01-sketch-nov23.jpg", path: "assets/photos/01-sketch-nov23.jpg", date: "Nov 23, 2025", title: "That Smile That Melts Me 💕", desc: "Drawn right in the middle of our waiting and praying season." },
       { key: "02-dec21-almost-yes.jpg", path: "assets/photos/02-dec21-almost-yes.jpg", date: "Dec 21, 2025", title: "Leaning Right Into Home 🫶", desc: "Two days before your Tuesday afternoon email." },
@@ -1046,7 +1139,7 @@
       { key: "07-july-golden-2.jpg", path: "assets/photos/07-july-golden-2.jpg", date: "Jul 26, 2026", title: "Right Beside Me 💛", desc: "My best friend and closest person in the afternoon sun." },
       { key: "08-sept-candid.jpg", path: "assets/photos/08-sept-candid.jpg", date: "Sep 12, 2026", title: "Quietly Stealing My Heart ✨", desc: "Even in a quiet candid moment, you look so precious to me." },
       { key: "09-dec06-morning.jpg", path: "assets/photos/09-dec06-morning.jpg", date: "Dec 6, 2026", title: "Hand in Hand Into Our Anniversary 💕", desc: "Closer and more in love than ever." },
-      { key: "10-dec13-us.jpg", path: "assets/photos/10-dec13-us.jpg", date: "Dec 13, 2026", title: "Counting Down to Mrs. Andanje 💍", desc: "Me in blue beside my future Mrs. Andanje, counting down to February 12th 💍." }
+      { key: "10-dec13-us.jpg", path: "assets/photos/10-dec13-us.jpg", date: "Dec 13, 2026", title: "Counting Down to Mrs. Andanje 💍", desc: "Me in blue beside my future Mrs. Andanje, counting down to February 12, 2028 💍." }
     ];
 
     attachSafeImg(document.getElementById("heroAvatarImg"), "assets/photos/04-studio-blue.jpg", "04-studio-blue.jpg");
@@ -1093,12 +1186,14 @@
     document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-    // 8. Page 4 Letter Toggle
+    // 8. Page 3 Letter & Yana Poem Toggle
     function showLetter(key) {
       document.getElementById("boxDec").style.display = key === "dec" ? "block" : "none";
       document.getElementById("boxJun").style.display = key === "jun" ? "block" : "none";
+      document.getElementById("boxYana").style.display = key === "yana" ? "block" : "none";
       document.getElementById("tabDecBtn").classList.toggle("active", key === "dec");
       document.getElementById("tabJunBtn").classList.toggle("active", key === "jun");
+      document.getElementById("tabYanaBtn").classList.toggle("active", key === "yana");
     }
     window.showLetter = showLetter;
 
