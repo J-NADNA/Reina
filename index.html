@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>For My Reina 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Default mood: Peach & Gold (Her colors) + Royal Blue (My color) */
+      --bg-a: #ffaa80;
+      --bg-b: #f5d36c;
+      --bg-c: #1e4b8a;
+      --page-bg: #fff6f0;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --accent: #e67343;
+      --accent-2: #d4af37;
+      --deep: #102647;
+      --ink: #172740;
+      --ink-soft: #52637d;
+      --border: rgba(212, 175, 55, 0.35);
+      --shadow: 0 22px 54px rgba(16, 38, 71, 0.13);
+      --font-main: "Canva Student Sans", "Canva Sans", "Nunito", "Figtree", sans-serif;
+    }
+
+    /* Mood 2: Royal Blue & Gold (My color + Her gold) */
+    body.mood-blue {
+      --bg-a: #2c67ba;
+      --bg-b: #f2cf66;
+      --bg-c: #ff9c73;
+      --page-bg: #eef4fc;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --accent: #1d4f91;
+      --accent-2: #d4af37;
+      --deep: #0c1f3d;
+      --border: rgba(29, 79, 145, 0.25);
+    }
+
+    /* Mood 3: Golden Sunset (Warm gold & soft peach) */
+    body.mood-gold {
+      --bg-a: #f7cb59;
+      --bg-b: #ffb188;
+      --bg-c: #25589e;
+      --page-bg: #fffaf0;
+      --card-bg: rgba(255, 253, 247, 0.95);
+      --accent: #c99718;
+      --accent-2: #f08254;
+      --deep: #152e54;
+      --border: rgba(201, 151, 24, 0.34);
+    }
+
+    /* Mood 4: Midnight Blue & Peach (Intimate evening glow) */
+    body.mood-night {
+      --bg-a: #ff996e;
+      --bg-b: #e0b942;
+      --bg-c: #2d68bd;
+      --page-bg: #0c1a30;
+      --card-bg: rgba(18, 37, 68, 0.92);
+      --accent: #ff9e75;
+      --accent-2: #ebd082;
+      --deep: #fff5ed;
+      --ink: #f7efe8;
+      --ink-soft: #c5d3e8;
+      --border: rgba(235, 208, 130, 0.34);
+      --shadow: 0 24px 60px rgba(3, 9, 20, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 12%, color-mix(in srgb, var(--bg-a) 34%, transparent), transparent 42%),
+        radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--bg-b) 28%, transparent), transparent 40%),
+        radial-gradient(circle at 82% 86%, color-mix(in srgb, var(--bg-c) 18%, transparent), transparent 44%),
+        var(--page-bg);
+      transition: background 0.55s ease, color 0.45s ease;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+    }
+
+    /* Floating Emojis & Sweet Icons */
+    .emoji-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .float-emoji {
+      position: absolute;
+      bottom: -44px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.72; }
+      50% { transform: translateY(-50vh) translateX(12px) rotate(10deg) scale(1.04); }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-106vh) translateX(-12px) rotate(-10deg) scale(0.9); opacity: 0; }
+    }
+
+    /* Top Bar */
+    .top-strip {
+      position: relative;
+      z-index: 20;
+      max-width: 760px;
+      margin: 14px auto 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 10px 28px rgba(16, 38, 71, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--deep);
+      padding-left: 6px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-btn {
+      border: 1.5px solid var(--border);
+      background: var(--page-bg);
+      color: var(--deep);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .color-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .color-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .song-btn {
+      border: 1.5px solid var(--accent-2);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(230, 115, 67, 0.28);
+    }
+
+    .spin { display: inline-block; }
+    .spin.on { animation: rot 3.5s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    /* Small Page Container */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 740px;
+      margin: 18px auto 36px;
+      padding: 0 16px;
+    }
+
+    .mini-page {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      padding: clamp(24px, 5vw, 42px);
+      box-shadow: var(--shadow);
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .mini-page.active {
+      display: block;
+      animation: pageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: clamp(1.65rem, 4.4vw, 2.35rem);
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+
+    .page-lead {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+
+    /* Hero Portrait */
+    .hero-center {
+      text-align: center;
+    }
+
+    .ring-pic {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--peach), var(--gold), var(--blue));
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .ring-pic:hover {
+      transform: scale(1.04) rotate(2deg);
+    }
+
+    .ring-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid var(--card-bg);
+    }
+
+    .mini-clock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 460px;
+      margin: 18px auto 22px;
+    }
+
+    .clock-box {
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--accent) 11%, transparent);
+      border: 1px solid var(--border);
+    }
+
+    .clock-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--deep);
+      line-height: 1.1;
+    }
+
+    .clock-unit {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    /* Interactive Love Note Cards */
+    .note-box {
+      background: color-mix(in srgb, var(--bg-a) 10%, var(--card-bg));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .note-box p {
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Photo Cards inside Small Pages */
+    .photo-showcase {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--accent-2);
+      aspect-ratio: 4 / 3.2;
+      background: var(--page-bg);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .photo-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-showcase:hover img {
+      transform: scale(1.03);
+    }
+
+    .dots-nav {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin: 12px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--page-bg);
+      color: var(--deep);
+      font-family: var(--font-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Email Form on Final Page */
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field,
+    .msg-area {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+    }
+
+    .msg-area {
+      min-height: 110px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom Page Switcher Buttons */
+    .pager-bar {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-prev {
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-prev:hover {
+      color: var(--deep);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .page-step-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(8, 18, 34, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      max-width: 760px;
+      width: 100%;
+      background: #fff;
+      color: #172740;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+    .lb-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #0d1d36;
+      display: block;
+    }
+    .lb-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-cap { padding: 14px 18px; }
+
+    @media (max-width: 600px) {
+      .mini-clock { grid-template-columns: repeat(2, 1fr); }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fx-canvas"></canvas>
+  <div class="emoji-layer" id="emojiLayer" aria-hidden="true"></div>
+  <audio id="bgAudio" src="assets/audio/perfect-design.mp3" preload="auto" loop></audio>
+
+  <!-- Color Mood Switcher + Song Button -->
+  <header class="top-strip">
+    <div class="brand-tag">
+      <span class="dots">
+        <i style="background:#ffaa80"></i>
+        <i style="background:#d4af37"></i>
+        <i style="background:#1e4b8a"></i>
+      </span>
+      <span>Mi Reina 💕</span>
+    </div>
+
+    <div class="top-controls">
+      <button class="color-btn active" type="button" onclick="setMood('', this)">🍑 Peach &amp; Gold</button>
+      <button class="color-btn" type="button" onclick="setMood('mood-blue', this)">💙 My Blue</button>
+      <button class="color-btn" type="button" onclick="setMood('mood-gold', this)">💛 Warm Gold</button>
+      <button class="color-btn" type="button" onclick="setMood('mood-night', this)">🌙 Night Glow</button>
+      <button class="song-btn" id="songToggleBtn" type="button">
+        <span class="spin" id="songSpin">🎵</span>
+        <span id="songBtnText">Play Song</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- PAGE 1: WELCOME -->
+    <section class="mini-page active" data-page="1">
+      <div class="hero-center">
+        <div class="ring-pic" onclick="burst(65)" title="Tap for sparkles!">
+          <img src="assets/photos/04-studio-blue.jpg" alt="Andanje and Celestine" />
+        </div>
+        <div class="page-badge">🍑💛💙 Page 1 · Just For You, Babe</div>
+        <h1 class="page-title">Happy Anniversary, Mi Reina 💕</h1>
+        <p class="page-lead">
+          Tap through little pages made just for you, babe. Click the color buttons at the top anytime to switch the mood between peach, gold, and blue ✨
+        </p>
+
+        <div class="mini-clock">
+          <div class="clock-box"><div class="clock-num" id="pDays">0</div><div class="clock-unit">Days</div></div>
+          <div class="clock-box"><div class="clock-num" id="pHours">00</div><div class="clock-unit">Hours</div></div>
+          <div class="clock-box"><div class="clock-num" id="pMins">00</div><div class="clock-unit">Minutes</div></div>
+          <div class="clock-box"><div class="clock-num" id="pSecs">00</div><div class="clock-unit">Seconds</div></div>
+        </div>
+
+        <div id="feb12Banner" style="display:inline-block; margin-bottom:18px; padding:7px 16px; border-radius:999px; background:color-mix(in srgb, var(--accent-2) 22%, transparent); border:1.5px solid var(--accent-2); font-size:0.86rem; font-weight:800; color:var(--deep);">
+          💍 Counting down to February 12th · Our Wedding Day
+        </div>
+
+        <button class="btn-next" type="button" onclick="goPage(2)">Open Page 2: My Note to You →</button>
+      </div>
+
+      <div class="pager-bar">
+        <span class="page-step-label">Page 1 of 5</span>
+        <button class="btn-next" type="button" onclick="goPage(2)">Next Page →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SWEET NOTE FROM ANDANJE -->
+    <section class="mini-page" data-page="2">
+      <div class="page-badge">💌 Page 2 · Straight From My Heart</div>
+      <h2 class="page-title">Hey My Reina, My Vumi 💕</h2>
+
+      <div class="note-box">
+        <p>
+          From our first talks after Alumni Sunday at KU on 9th February, to finding every excuse to see you in Mombasa in July, to waiting and praying until you sent me that email on 23rd December at 2:33 PM, loving you has been the sweetest thing in my life 🫶✨
+        </p>
+        <p>
+          Even when we act casual outside across two plots or fool neighbors like Jenta at Ndumbuini stage, once the door closes you become my best friend, my closest person, and my favorite place to rest after a long day 🍑💙
+        </p>
+        <p>
+          I love your shy glances, your warmth on cold nights, how helpful and supportive you are, and how fast we make things right when we disagree. Counting down toward February 12th and waking up beside my future Mrs. Andanje makes me smile every single day 💍💛
+        </p>
+      </div>
+
+      <div class="pager-bar">
+        <button class="btn-prev" type="button" onclick="goPage(1)">← Previous</button>
+        <span class="page-step-label">Page 2 of 5</span>
+        <button class="btn-next" type="button" onclick="goPage(3)">Our Photos →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: INTERACTIVE PHOTO PAGES (ALL 10 PHOTOS) -->
+    <section class="mini-page" data-page="3">
+      <div class="page-badge">📸 Page 3 · Little Snapshots of Us</div>
+      <h2 class="page-title" id="cardTitle">That Smile That Melts Me 💕</h2>
+      <p class="page-lead" id="cardDate" style="margin-bottom:10px; font-weight:700; color:var(--accent);"></p>
+
+      <div class="photo-showcase" id="cardPhotoBox" title="Tap to view full screen">
+        <img id="cardImg" src="assets/photos/01-sketch-nov23.jpg" alt="Memory" />
+      </div>
+
+      <p class="page-lead" id="cardDesc" style="margin-bottom:8px;"></p>
+
+      <div class="dots-nav" id="photoDots"></div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <button class="btn-prev" type="button" onclick="stepPhoto(-1)">‹ Earlier Photo</button>
+        <button class="btn-prev" type="button" onclick="stepPhoto(1)">Next Photo ›</button>
+      </div>
+
+      <div class="pager-bar">
+        <button class="btn-prev" type="button" onclick="goPage(2)">← Previous</button>
+        <span class="page-step-label">Page 3 of 5</span>
+        <button class="btn-next" type="button" onclick="goPage(4)">Our Letters →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: OUR SWEET EMAIL MOMENTS -->
+    <section class="mini-page" data-page="4">
+      <div class="page-badge">✨ Page 4 · Words We Kept</div>
+      <h2 class="page-title">The Day You Said Yes &amp; Beyond 💕</h2>
+
+      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+        <button class="color-btn active" id="tabDec" type="button" onclick="toggleLetter('dec')">Dec 23, 2025 · Yes</button>
+        <button class="color-btn" id="tabJun" type="button" onclick="toggleLetter('jun')">June 2026 · My Love</button>
+      </div>
+
+      <div id="letterDec" class="note-box">
+        <p style="font-weight:800; color:var(--accent);">Celestine Vumilia · Tue, Dec 23, 2025 · 14:33</p>
+        <p>
+          Hey Love, I have been thinking about you and I have found many reasons to say Yes. You are kind, loving, transparent and respectful. Yes, I want you to walk me down the aisle, to wed you, to be your wife and mother to your kids, not only accepting to be girlfriend but future wife also. Please, I am trusting you with my fragile heart, don't heartbreak me. I love 💕
+        </p>
+        <p style="font-weight:800; color:var(--deep); margin-top:10px;">Andanje · 15:02</p>
+        <p>
+          Thank you for choosing me and trusting me with your heart. I love deeply and honestly, I choose one person, and I promise effort, faithfulness, and intention. I choose you too 💙
+        </p>
+      </div>
+
+      <div id="letterJun" class="note-box" style="display:none;">
+        <p style="font-weight:800; color:var(--accent);">Andanje · Tue, Jun 23, 2026</p>
+        <p>
+          Babe, when I think about my future, I don't see houses, cars, or success first but I see you. You feel like home, wueeeh you are a gem babe, and I want to spend the rest of my life loving you 💙
+        </p>
+        <p style="font-weight:800; color:var(--deep); margin-top:10px;">Celestine Vumilia · Wed, Jun 24, 2026</p>
+        <p>
+          Dear Love, I'm glad to have you and thank you for your affirmative words everyday. I know you will make the best husband and the best dad to our kids. Again thank you Love 💕
+        </p>
+      </div>
+
+      <div class="pager-bar">
+        <button class="btn-prev" type="button" onclick="goPage(3)">← Previous</button>
+        <span class="page-step-label">Page 4 of 5</span>
+        <button class="btn-next" type="button" onclick="goPage(5)">Leave Me a Message →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: LEAVE A MESSAGE VIA EMAIL -->
+    <section class="mini-page" data-page="5">
+      <div class="page-badge">💌 Page 5 · Write Back to Me</div>
+      <h2 class="page-title">Leave a Message for Me 💕</h2>
+      <p class="page-lead">
+        Type whatever you want to tell me, Mi Reina, and tap send to open your email straight to me ✉️✨
+      </p>
+
+      <form id="mailForm">
+        <div class="row-2">
+          <input class="field" id="fromField" type="text" value="Celestine (Mi Reina)" required />
+          <input class="field" id="subjField" type="text" value="Happy Anniversary, My Love 💕" required />
+        </div>
+        <textarea class="msg-area" id="bodyField" placeholder="Write your sweet note to me here, babe..." required></textarea>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-next" type="submit">✉️ Send via Email</button>
+          <button class="btn-prev" id="copyMailBtn" type="button">Copy My Email</button>
+          <span id="mailNotice" style="font-size:0.86rem; font-weight:800; color:var(--accent);"></span>
+        </div>
+      </form>
+
+      <div class="pager-bar">
+        <button class="btn-prev" type="button" onclick="goPage(4)">← Previous</button>
+        <span class="page-step-label">Page 5 of 5</span>
+        <button class="btn-next" type="button" onclick="goPage(1); burst(80)">Back to Start ✨</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full Photo Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-box">
+      <button class="lb-x" id="lbClose" type="button">&times;</button>
+      <img id="lbImg" src="" alt="Photo" />
+      <div class="lb-cap">
+        <h4 id="lbTitle"></h4>
+        <p id="lbDesc" style="font-size:0.9rem; color:#52637d; margin-top:4px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MY_EMAIL = "okelloandanje14@gmail.com";
+
+    // 1. Small Page Switcher
+    const pages = document.querySelectorAll(".mini-page");
+    function goPage(num) {
+      pages.forEach((p) => p.classList.toggle("active", Number(p.dataset.page) === num));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.goPage = goPage;
+
+    // 2. Color Mood Switcher
+    function setMood(cls, btn) {
+      document.body.classList.remove("mood-blue", "mood-gold", "mood-night");
+      if (cls) document.body.classList.add(cls);
+      document.querySelectorAll(".color-btn").forEach((b) => {
+        if (b.onclick && b.onclick.toString().includes("setMood")) b.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      burst(35);
+    }
+    window.setMood = setMood;
+
+    // 3. Floating Emojis & Icons
+    const emojiLayer = document.getElementById("emojiLayer");
+    const glyphs = ["💕", "🍑", "💛", "💙", "✨", "👑", "💍", "🌸", "🫶", "🎶"];
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("span");
+      s.className = "float-emoji";
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = `${(i * 5.5 + (i % 2) * 2) % 95}%`;
+      s.style.animationDuration = `${10 + (i % 5) * 2.5}s`;
+      s.style.animationDelay = `${-(i * 1.6)}s`;
+      s.style.fontSize = `${1.15 + (i % 3) * 0.25}rem`;
+      emojiLayer.appendChild(s);
+    }
+
+    // 4. Live Counter Since Tue, Dec 23, 2025, 14:33 EAT
+    const sinceMs = new Date("2025-12-23T14:33:00+03:00").getTime();
+    function getNextFeb12(nowMs) {
+      const now = new Date(nowMs);
+      let year = now.getFullYear();
+      let candidate = new Date(`${year}-02-12T09:00:00+03:00`).getTime();
+      if (candidate <= nowMs) {
+        candidate = new Date(`${year + 1}-02-12T09:00:00+03:00`).getTime();
+      }
+      return candidate;
+    }
+
+    function tick() {
+      const nowMs = Date.now();
+      const d = Math.max(0, nowMs - sinceMs);
+      document.getElementById("pDays").textContent = Math.floor(d / 86400000).toLocaleString();
+      document.getElementById("pHours").textContent = String(Math.floor((d / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("pMins").textContent = String(Math.floor((d / 60000) % 60)).padStart(2, "0");
+      document.getElementById("pSecs").textContent = String(Math.floor((d / 1000) % 60)).padStart(2, "0");
+
+      const wedMs = getNextFeb12(nowMs);
+      const wedDiff = Math.max(0, wedMs - nowMs);
+      const wedDays = Math.floor(wedDiff / 86400000);
+      const wedHours = String(Math.floor((wedDiff / 3600000) % 24)).padStart(2, "0");
+      const wedMins = String(Math.floor((wedDiff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("feb12Banner").textContent =
+        `💍 ${wedDays} days, ${wedHours}h ${wedMins}m until February 12th · Mrs. Andanje`;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // 5. Song Button
+    const bgAudio = document.getElementById("bgAudio");
+    const songToggleBtn = document.getElementById("songToggleBtn");
+    const songSpin = document.getElementById("songSpin");
+    const songBtnText = document.getElementById("songBtnText");
+
+    function syncSong() {
+      const playing = !bgAudio.paused;
+      songSpin.classList.toggle("on", playing);
+      songBtnText.textContent = playing ? "Pause" : "Play Song";
+    }
+
+    async function togglePlay() {
+      try {
+        if (bgAudio.paused) await bgAudio.play();
+        else bgAudio.pause();
+      } catch (e) {}
+      syncSong();
+    }
+
+    songToggleBtn.addEventListener("click", togglePlay);
+    bgAudio.addEventListener("play", syncSong);
+    bgAudio.addEventListener("pause", syncSong);
+
+    // 6. All 10 Photos on Page 3
+    const PICS = [
+      { src: "assets/photos/01-sketch-nov23.jpg", date: "Nov 23, 2025", title: "That Smile That Melts Me 💕", desc: "Drawn right in the middle of our waiting and praying season." },
+      { src: "assets/photos/02-dec21-almost-yes.jpg", date: "Dec 21, 2025", title: "Leaning Right Into Home 🫶", desc: "Two days before your Tuesday afternoon email." },
+      { src: "assets/photos/03-jan25-canopy.jpg", date: "Jan 25, 2026", title: "Easy Laughs Under the Trees 🌸", desc: "One month in, still smiling the same way together." },
+      { src: "assets/photos/04-studio-blue.jpg", date: "Apr 22, 2026", title: "Cheek to Cheek in My Blue 💙", desc: "My favorite color behind my favorite girl." },
+      { src: "assets/photos/05-blue-jersey.jpg", date: "Jul 14, 2026", title: "Mi Reina in Royal Blue 👑", desc: "So sweet in my blue jersey behind closed doors." },
+      { src: "assets/photos/06-july-golden-1.jpg", date: "Jul 26, 2026", title: "Golden Hour & Shy Smile 🍑", desc: "One shy look from you and my heart is yours all over again." },
+      { src: "assets/photos/07-july-golden-2.jpg", date: "Jul 26, 2026", title: "Right Beside Me 💛", desc: "My best friend and closest person in the afternoon sun." },
+      { src: "assets/photos/08-sept-candid.jpg", date: "Sep 12, 2026", title: "Quietly Stealing My Heart ✨", desc: "Even in a quiet candid moment, you look so precious to me." },
+      { src: "assets/photos/09-dec06-morning.jpg", date: "Dec 6, 2026", title: "Hand in Hand Into Our Anniversary 💕", desc: "Closer and more in love than ever." },
+      { src: "assets/photos/10-dec13-us.jpg", date: "Dec 13, 2026", title: "Counting Down to Mrs. Andanje 💍", desc: "Me in blue beside my future Mrs. Andanje, counting down to February 12th 💍." }
+    ];
+
+    let picIdx = 0;
+    const photoDots = document.getElementById("photoDots");
+
+    PICS.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot-btn" + (idx === 0 ? " active" : "");
+      b.textContent = idx + 1;
+      b.addEventListener("click", () => showPic(idx));
+      photoDots.appendChild(b);
+    });
+
+    function showPic(idx) {
+      picIdx = (idx + PICS.length) % PICS.length;
+      const p = PICS[picIdx];
+      document.getElementById("cardImg").src = p.src;
+      document.getElementById("cardDate").textContent = `${p.date} · Photo ${picIdx + 1} of ${PICS.length}`;
+      document.getElementById("cardTitle").textContent = p.title;
+      document.getElementById("cardDesc").textContent = p.desc;
+      document.querySelectorAll(".dot-btn").forEach((d, i) => d.classList.toggle("active", i === picIdx));
+    }
+
+    function stepPhoto(dir) {
+      showPic(picIdx + dir);
+    }
+    window.stepPhoto = stepPhoto;
+    showPic(0);
+
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("cardPhotoBox").addEventListener("click", () => {
+      const p = PICS[picIdx];
+      document.getElementById("lbImg").src = p.src;
+      document.getElementById("lbTitle").textContent = p.title;
+      document.getElementById("lbDesc").textContent = `${p.date} · ${p.desc}`;
+      lightbox.classList.add("open");
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    // 7. Page 4 Letter Toggle
+    function toggleLetter(which) {
+      document.getElementById("letterDec").style.display = which === "dec" ? "block" : "none";
+      document.getElementById("letterJun").style.display = which === "jun" ? "block" : "none";
+      document.getElementById("tabDec").classList.toggle("active", which === "dec");
+      document.getElementById("tabJun").classList.toggle("active", which === "jun");
+    }
+    window.toggleLetter = toggleLetter;
+
+    // 8. Page 5 Email Form
+    document.getElementById("mailForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fromField").value.trim();
+      const subj = document.getElementById("subjField").value.trim();
+      const msg = document.getElementById("bodyField").value.trim();
+      const full = `${msg}\n\nLove,\n${name}`;
+      window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(full)}`;
+      document.getElementById("mailNotice").textContent = "Opening your email app to send to Andanje 💕";
+      burst(75);
+    });
+
+    document.getElementById("copyMailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(MY_EMAIL);
+        document.getElementById("mailNotice").textContent = `Copied ${MY_EMAIL} 📋`;
+      } catch (e) {
+        document.getElementById("mailNotice").textContent = MY_EMAIL;
+      }
+    });
+
+    // 9. Confetti
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let confetti = [];
+    let raf = null;
+
+    function sizeCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", sizeCanvas);
+    sizeCanvas();
+
+    const PAL = ["#ffaa80", "#ffe8da", "#d4af37", "#fdf0c8", "#1e4b8a", "#2f66b3"];
+
+    function burst(n = 60) {
+      for (let i = 0; i < n; i++) {
+        confetti.push({
+          x: Math.random() * fxCanvas.width,
+          y: -15 - Math.random() * 80,
+          s: 6 + Math.random() * 7,
+          c: PAL[i % PAL.length],
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2 + Math.random() * 3.5,
+          r: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.12
+        });
+      }
+      if (!raf) animConfetti();
+    }
+    window.burst = burst;
+
+    function animConfetti() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      confetti.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += p.vr;
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.r);
+        fxCtx.fillStyle = p.c;
+        fxCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+        fxCtx.restore();
+      });
+      confetti = confetti.filter((p) => p.y < fxCanvas.height + 30);
+      if (confetti.length > 0) raf = requestAnimationFrame(animConfetti);
+      else { raf = null; fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); }
+    }
+  </script>
+</body>
+</html>
